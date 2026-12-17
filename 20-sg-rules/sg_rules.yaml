@@ -1,0 +1,34 @@
+
+bastion:
+  - name: bastion_internet
+    port: 22
+    src: internet
+    dst: bastion
+
+mongodb:
+  - name: mongodb_bastion
+    port: 22
+    src: bastion
+    dst: mongodb
+
+  - name: mongodb_catalogue
+    port: 27017
+    src: catalogue
+    dst: mongodb
+
+  - name: mongodb_user
+    port: 27017
+    src: user
+    dst: mongodb
+
+redis:
+  - name: redis_bastion
+    port: 22
+    src: bastion
+    dst: redis
+
+mysql:
+  - name: mysql_bastion
+    port: 22
+    src: bastion
+    dst: mysql
