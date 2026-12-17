@@ -13,6 +13,7 @@ module "db" {
   port     = "3306"
   manage_master_user_password = false
   password_wo = "Roboshop#123"
+  password_wo_version = 1
 
   vpc_security_group_ids = [local.mysql_sg_id]
 
