@@ -10,36 +10,35 @@ module "eks" {
     eks-pod-identity-agent = {
       before_compute = true
     }
-    kube-proxy             = {}
-    vpc-cni                = {
+    kube-proxy = {}
+    vpc-cni = {
       before_compute = true
     }
     metrics-server = {}
   }
-}  
 
-# Optional
-  endpoint_public_access = true
-
-  # Optional: Adds the current caller identity as an administrator via cluster access entry
+  # Cluster access
+  endpoint_public_access                   = true
   enable_cluster_creator_admin_permissions = true
 
-  vpc_id                   = "local.vpc_id"
-  subnet_ids               = "local.private_subnet_ids"
-  control_plane_subnet_ids = "local.private_subnet_ids"
-  create_node_security_group = false
-  node_security_group_id = local.eks_node_sg_id
-  security_group_id = local.eks_control_plane_sg_id
+  # Networking
+  vpc_id                   = local.vpc_id
+  subnet_ids               = local.private_subnet_ids
+  control_plane_subnet_ids = local.private_subnet_ids
 
-  # EKS Managed Node Group(s)
+  create_node_security_group = false
+  node_security_group_id     = local.eks_node_sg_id
+  security_group_id          = local.eks_control_plane_sg_id
+
+  # EKS managed node groups
   eks_managed_node_groups = {
     blue = {
-      # Starting on 1.30, AL2023 is the default AMI type for EKS managed node groups
       ami_type       = "AL2023_x86_64_STANDARD"
       instance_types = ["m5.xlarge"]
+
       iam_role_additional_policies = {
-        amzonEBS = "arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy"
-        amzonEFS = "arn:aws:iam::aws:policy/service-role/AmazonEFSCSIDriverPolicy"
+        amazonEBS = "arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy"
+        amazonEFS  = "arn:aws:iam::aws:policy/service-role/AmazonEFSCSIDriverPolicy"
       }
 
       min_size     = 2
@@ -48,9 +47,10 @@ module "eks" {
     }
   }
 
-  tags = {
+  tags = merge(
     local.common_tags,
     {
       Name = "${var.project}-${var.environment}"
     }
+  )
 }
