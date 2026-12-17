@@ -17,11 +17,16 @@ variable "sg_names" {
     "mysql",
     "rabbitmq",
     "ingress_alb",
+
     # Bastion
-    "bastion"
-    # Openvpn
+    "bastion",
+
+    # OpenVPN
     "Openvpn",
-    "eks_control_plane","eks_node"
+
+    # EKS
+    "eks_control_plane",
+    "eks_node"
   ]
 }
 
