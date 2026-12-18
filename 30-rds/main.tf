@@ -1,34 +1,30 @@
+
 module "db" {
   source = "terraform-aws-modules/rds/aws"
 
   identifier = "${var.project}-${var.environment}"
 
   engine            = "mysql"
-  engine_version    = "8.0"
-  instance_class    = "db.m5.large"
+  engine_version    = "8.4.13"
+  instance_class    = "db.t3.micro"
   allocated_storage = 20
 
   db_name  = "cities"
   username = "root"
-  port     = "3306"
-  manage_master_user_password = false
-  password_wo = "Roboshop#123"
-  password_wo_version = 1
+  port     = 3306
+
+  manage_master_user_password = true
 
   vpc_security_group_ids = [local.mysql_sg_id]
 
-  # DB subnet group
   create_db_subnet_group = false
-  db_subnet_group_name = local.database_subnet_group_name
+  db_subnet_group_name   = local.database_subnet_group_name
 
-  # DB parameter group
-  family = "mysql8.0"
+  family              = "mysql8.4"
+  major_engine_version = "8.4"
 
-  # DB option group
-  major_engine_version = "8.0"
-
-  # Database Deletion Protection
   deletion_protection = false
+  skip_final_snapshot = true
 
   parameters = [
     {
@@ -41,27 +37,10 @@ module "db" {
     }
   ]
 
-  options = [
-    {
-      option_name = "MARIADB_AUDIT_PLUGIN"
-
-      option_settings = [
-        {
-          name  = "SERVER_AUDIT_EVENTS"
-          value = "CONNECT"
-        },
-        {
-          name  = "SERVER_AUDIT_FILE_ROTATIONS"
-          value = "37"
-        },
-      ]
-    },
-  ]
-
-  tags = merge (
+  tags = merge(
     local.common_tags,
     {
-        Name =  "${var.project}-${var.environment}-mysql"
+      Name = "${var.project}-${var.environment}-mysql"
     }
   )
 }
