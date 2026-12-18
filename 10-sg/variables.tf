@@ -22,7 +22,7 @@ variable "sg_names" {
     "bastion",
 
     # OpenVPN
-    "Openvpn",
+    "openvpn",
 
     # EKS
     "eks_control_plane",
